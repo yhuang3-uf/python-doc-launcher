@@ -4,6 +4,7 @@
 
 <title>Python Documentation Launcher</title>
 
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <script type="text/javascript"><!--//--><![CDATA[//><!--
 let stdlibModules = [
@@ -115,11 +116,22 @@ body {
 
 /* Search text */
 #searchouter > input, #searchouter > div > label, #searchouter > div > input {
-    font-size: 2.5em;
+    font-size: 3em;
 }
 
+/* Textbox widths */
+#libraryname {
+    width: 15ch;
+}
 #pythonversion {
-    width: 6ch;
+    width: 5ch;
+}
+
+/* Footer configuration */
+#footerouter {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
 }
 
 /*]]>*/--></style>
@@ -128,6 +140,8 @@ body {
 <body onload="onload()">
 
 <div id="outercontainer">
+
+<div id="topspacer"></div>
 
 <form action="javascript:void(0)" id="libraryform">
     <div id="searchouter">
@@ -140,11 +154,11 @@ body {
     </div>
 </form>
 
-<p>You can also enter stdtypes, constants, functions, exceptions, threadsafety, 
+<p style="text-align: center">You can also enter stdtypes, constants, functions, exceptions, threadsafety, 
 or time-complexity.</p>
 
-<div>
-    <div><form>
+<div id="footerouter">
+    <div style="display:inline-block"><form>
         <label for="setpythonversion">Default version: </label>
         <input type="text" name="version" id="setpythonversion" value="3" />
         <input type="submit" value="Update" />
