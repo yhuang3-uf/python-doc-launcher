@@ -4,6 +4,10 @@
 
 <title>Python Documentation Launcher</title>
 
+<style type="text/css"><!--/*--><![CDATA[/*><!--*/
+
+/*]]>*/--></style>
+
 <script type="text/javascript"><!--//--><![CDATA[//><!--
 let stdlibModules = [
 // Module files extracted from the Python source code
@@ -90,16 +94,18 @@ function onload() {
 
 <form action="javascript:void(0)" id="libraryform">
     <label for="libraryname">Module name: </label>
-    <input type="text" name="libraryname" id="libraryname" /><br />
+    <input type="text" name="libraryname" id="libraryname" autofocus="autofocus" /><br />
     <label for="pythonversion">Python version: </label>
     <input type="text" name="pythonversion" id="pythonversion" value="3" /><br />
     <input type="submit" value="Submit" />
 </form>
 
-<p>You can also enter stdtypes, constants, functions, exceptions, threadsafety, 
-or time-complexity.</p>
-
-<details>
+<details name="footertabs">
+    <summary>Help</summary>
+    <p>You can also enter stdtypes, constants, functions, exceptions, threadsafety, 
+    or time-complexity.</p>
+</details>
+<details name="footertabs">
     <summary>Settings</summary>
     <form>
         <label for="setpythonversion">Version: </label>
@@ -107,8 +113,7 @@ or time-complexity.</p>
         <input type="submit" value="Update" />
     </form>
 </details>
-
-<details>
+<details name="footertabs">
     <summary>About</summary>
     <details>
         <summary>License</summary>
