@@ -1,5 +1,5 @@
 # python-doc-launcher
-Launcher for Python documentation
+A convenient launcher that allows for quick queries of Python documentation.
 
 ## License
 ```
