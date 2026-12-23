@@ -58,12 +58,12 @@ let stdlibModules = [
 function onload() {
     // Populate based on URL parameter or localStorage
     const urlParams = new URLSearchParams(window.location.search);
+    let pythonVersionOverride = "3";
     const versionLocalStorage = window.localStorage.getItem("version");
     if (versionLocalStorage !== null) {
         pythonVersionOverride = versionLocalStorage;
     }
     const versionUrlParam = urlParams.get("version");
-    let pythonVersionOverride = "3";
     if (versionUrlParam !== undefined && versionUrlParam !== null) {
         pythonVersionOverride = versionUrlParam;
     }
