@@ -4,8 +4,52 @@
 
 <title>Python Documentation Launcher</title>
 
+<script type="text/javascript"><!--//--><![CDATA[//><!--
+function onload() {
+    // Populate based on URL parameter or localStorage
+    const urlParams = new URLSearchParams(window.location.search);
+    const versionUrlParam = urlParams.get("version");
+    let pythonVersionOverride = "3";
+    if (versionUrlParam !== undefined && versionUrlParam !== null) {
+        pythonVersionOverride = versionUrlParam;
+    }
+    const versionLocalStorage = window.localStorage.getItem("version");
+    if (versionLocalStorage !== null) {
+        pythonVersionOverride = versionLocalStorage;
+    }
+    document.getElementById("pythonversion").value = pythonVersionOverride;
+    document.getElementById("setpythonversion").value = pythonVersionOverride;
+
+    // Register the onsubmit event of the library form
+    const libraryForm = document.getElementById("libraryform");
+    libraryForm.onsubmit = function(event) {
+        let libraryFormData = Object.fromEntries(new FormData(libraryForm));
+        window.location.href = "https://docs.python.org/" + 
+                libraryFormData["pythonversion"] + "/library/" + 
+                libraryFormData["libraryname"] + ".html";
+        return false;
+    };
+}
+//--><!]]></script>
+
 </head>
-<body>
+<body onload="onload()">
+
+<form action="javascript:void(0)" id="libraryform">
+    <label for="libraryname">Module name: </label>
+    <input type="text" name="libraryname" id="libraryname" /><br />
+    <input type="text" name="pythonversion" id="pythonversion" value="3" /><br />
+    <input type="submit" value="Submit" />
+</form>
+
+<details>
+    <summary>Settings</summary>
+    <form>
+        <label for="setpythonversion">Version: </label>
+        <input type="text" name="version" id="setpythonversion" value="3" />
+        <input type="submit" value="Update" />
+    </form>
+</details>
 
 <details>
     <summary>About</summary>
@@ -24,7 +68,7 @@ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 GNU Affero General Public License for more details.
 
 You should have received a copy of the GNU Affero General Public License
-along with this program.  If not, see <https://www.gnu.org/licenses/>.
+along with this program.  If not, see &lt;https://www.gnu.org/licenses/&gt;.
         </pre>
     </details>
     <p><a href="https://github.com/yhuang3-uf/python-doc-launcher">Source Code</a></p>
