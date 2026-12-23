@@ -4,9 +4,6 @@
 
 <title>Python Documentation Launcher</title>
 
-<style type="text/css"><!--/*--><![CDATA[/*><!--*/
-
-/*]]>*/--></style>
 
 <script type="text/javascript"><!--//--><![CDATA[//><!--
 let stdlibModules = [
@@ -41,6 +38,10 @@ let stdlibModules = [
 "turtledemo", "types", "typing", "unittest", "urllib", "uuid", "venv", 
 "warnings", "wave", "weakref", "webbrowser", "wsgiref", "xml", "xmlrpc", 
 "zipapp", "zipfile", "zipimport", "zoneinfo",
+
+// Extra modules not seen in Python source
+"math", "cmath", "mmap", "sys", "builtins", "errno", "posix", "pwd", "grp", "termios", "fcntl",
+"resource", "syslog", 
 
 // Removed modules as listed in the documentation
 "aifc", "asynchat", "asyncore", "audioop", "cgi", "cgitb", "chunk", "crypt", 
@@ -89,15 +90,51 @@ function onload() {
 }
 //--><!]]></script>
 
+<style type="text/css"><!--/*--><![CDATA[/*><!--*/
+
+/* Remove default body padding */
+body {
+    margin: 0;
+    padding: 0;
+}
+
+#outercontainer {
+    display: flex;
+    flex-direction: column;
+}
+
+#searchouter {
+    align-items: center;
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+    justify-content: center;
+}
+
+#searchouter.input {
+    font-size: 3em;
+}
+
+#pythonversion {
+    width: 6ch;
+}
+
+/*]]>*/--></style>
+
 </head>
 <body onload="onload()">
 
+<div id="outercontainer">
+
 <form action="javascript:void(0)" id="libraryform">
-    <label for="libraryname">Module name: </label>
-    <input type="text" name="libraryname" id="libraryname" autofocus="autofocus" /><br />
-    <label for="pythonversion">Python version: </label>
-    <input type="text" name="pythonversion" id="pythonversion" value="3" /><br />
-    <input type="submit" value="Submit" />
+    <div id="searchouter">
+        <input placeholder="Enter a module name..." type="text" name="libraryname" id="libraryname" autofocus="autofocus" />
+        <div>
+            <label for="pythonversion">Python version: </label>
+            <input type="text" name="pythonversion" id="pythonversion" value="3" />
+        </div>
+        <input type="submit" value="Go" />
+    </div>
 </form>
 
 <details name="footertabs">
@@ -118,7 +155,7 @@ function onload() {
     <details>
         <summary>License</summary>
         <pre>
-Copyright (C) 2026  Yuliang Huang <https://github.com/yhuang3-uf>
+Copyright (C) 2026  Yuliang Huang &lt;https://github.com/yhuang3-uf&gt;
 
 This program is free software: you can redistribute it and/or modify
 it under the terms of the GNU Affero General Public License as published
@@ -135,6 +172,8 @@ along with this program.  If not, see &lt;https://www.gnu.org/licenses/&gt;.
     </details>
     <p><a href="https://github.com/yhuang3-uf/python-doc-launcher">Source Code</a></p>
 </details>
+
+</div>
 
 </body>
 </html>
