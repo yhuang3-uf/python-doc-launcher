@@ -73,12 +73,12 @@ function onload() {
     const libraryForm = document.getElementById("libraryform");
     libraryForm.onsubmit = function(event) {
         let libraryFormData = Object.fromEntries(new FormData(libraryForm));
-        let libraryName = libraryFormData["libraryname"];
+        let libraryName = libraryFormData["libraryname"].trim();
         window.localStorage.setItem("version", libraryFormData["pythonversion"]);
 
-        if (stdlibModules.includes(libraryName)) {
+        if (stdlibModules.includes(libraryName.split(".")[0])) {
             window.location.href = "https://docs.python.org/" + 
-                    libraryFormData["pythonversion"] + "/library/" + 
+                    libraryFormData["pythonversion"].trim() + "/library/" + 
                     libraryFormData["libraryname"] + ".html";
         }
         else {
@@ -101,19 +101,21 @@ body {
 #outercontainer {
     display: flex;
     flex-direction: column;
+    height: 100vh;
+    justify-content: space-around;
 }
 
 #searchouter {
     align-items: center;
     display: flex;
     flex-direction: row;
-    gap: 10px;
+    gap: 3ch;
     justify-content: center;
 }
 
 /* Search text */
 #searchouter > input, #searchouter > div > label, #searchouter > div > input {
-    font-size: 3em;
+    font-size: 2.5em;
 }
 
 #pythonversion {
@@ -131,48 +133,25 @@ body {
     <div id="searchouter">
         <input placeholder="Enter a module name..." type="text" name="libraryname" id="libraryname" autofocus="autofocus" />
         <div>
-            <label for="pythonversion">Python version: </label>
+            <label for="pythonversion">Ver </label>
             <input type="text" name="pythonversion" id="pythonversion" value="3" />
         </div>
-        <input type="submit" value="Go" />
+        <input type="submit" value="Go!" />
     </div>
 </form>
 
-<details name="footertabs">
-    <summary>Help</summary>
-    <p>You can also enter stdtypes, constants, functions, exceptions, threadsafety, 
-    or time-complexity.</p>
-</details>
-<details name="footertabs">
-    <summary>Settings</summary>
-    <form>
-        <label for="setpythonversion">Version: </label>
+<p>You can also enter stdtypes, constants, functions, exceptions, threadsafety, 
+or time-complexity.</p>
+
+<div>
+    <div><form>
+        <label for="setpythonversion">Default version: </label>
         <input type="text" name="version" id="setpythonversion" value="3" />
         <input type="submit" value="Update" />
-    </form>
-</details>
-<details name="footertabs">
-    <summary>About</summary>
-    <details>
-        <summary>License</summary>
-        <pre>
-Copyright (C) 2026  Yuliang Huang &lt;https://github.com/yhuang3-uf&gt;
-
-This program is free software: you can redistribute it and/or modify
-it under the terms of the GNU Affero General Public License as published
-by the Free Software Foundation, version 3.
-
-This program is distributed in the hope that it will be useful,
-but WITHOUT ANY WARRANTY; without even the implied warranty of
-MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-GNU Affero General Public License for more details.
-
-You should have received a copy of the GNU Affero General Public License
-along with this program.  If not, see &lt;https://www.gnu.org/licenses/&gt;.
-        </pre>
-    </details>
-    <p><a href="https://github.com/yhuang3-uf/python-doc-launcher">Source Code</a></p>
-</details>
+    </form></div>
+    <span>License: <a href="https://spdx.org/licenses/AGPL-3.0-only.html">AGPL-3.0-only</a></span>
+    <span><a href="https://github.com/yhuang3-uf/python-doc-launcher">Source Code</a></span>
+</div>
 
 </div>
 
