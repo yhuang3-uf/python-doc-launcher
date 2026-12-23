@@ -42,7 +42,11 @@ let stdlibModules = [
 "aifc", "asynchat", "asyncore", "audioop", "cgi", "cgitb", "chunk", "crypt", 
 "distutils", "imghdr", "imp", "mailcap", "msilib", "nis", "nntplib", 
 "ossaudiodev", "pipes", "smtpd", "sndhdr", "spwd", "sunau", "telnetlib", 
-"uu", "xdrlib"
+"uu", "xdrlib",
+
+// Builtins
+"stdtypes", "constants", "functions", "exceptions", "threadsafety", 
+"time-complexity"
 ]; 
 
 function onload() {
@@ -91,6 +95,9 @@ function onload() {
     <input type="text" name="pythonversion" id="pythonversion" value="3" /><br />
     <input type="submit" value="Submit" />
 </form>
+
+<p>You can also enter stdtypes, constants, functions, exceptions, threadsafety, 
+or time-complexity.</p>
 
 <details>
     <summary>Settings</summary>
