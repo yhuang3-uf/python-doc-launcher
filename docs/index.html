@@ -5,6 +5,46 @@
 <title>Python Documentation Launcher</title>
 
 <script type="text/javascript"><!--//--><![CDATA[//><!--
+let stdlibModules = [
+// Module files extracted from the Python source code
+"__future__", "__hello__", "__phello__", "_aix_support", 
+"_android_support",
+"_apple_support", "_ast_unparse", "_collections_abc", "_colorize", "_compat_pickle", 
+"_ios_support", "_markupbase", "_opcode_metadata", "_osx_support", "_py_abc", 
+"_py_warnings", "_pybuiltins", "_pydatetime", "_pydecimal", "_pylong", "_pyrepl", 
+"_sitebuiltins", "_strptime", "_threading_local", "_weakrefset", "abc", 
+"annotationlib", "antigravity", "argparse", "ast", "asyncio", "base64", "bdb", 
+"bisect", "bz2", "calendar", "cmd", "code", "codecs", "codeop", "collections", 
+"colorsys", "compileall", "compression", "concurrent", "configparser", 
+"contextlib", "contextvars", "copy", "copyreg", "cProfile", "csv", "ctypes", 
+"curses", "dataclasses", "datetime", "dbm", "decimal", "difflib", "dis", 
+"doctest", "email", "encodings", "ensurepip", "enum", "filecmp", "fileinput", 
+"fnmatch", "fractions", "ftplib", "functools", "genericpath", "getopt", 
+"getpass", "gettext", "glob", "graphlib", "gzip", "hashlib", "heapq", "hmac", 
+"html", "http", "idlelib", "imaplib", "importlib", "inspect", "io", "ipaddress", 
+"json", "keyword", "linecache", "locale", "logging", "lzma", "mailbox", 
+"mimetypes", "modulefinder", "multiprocessing", "netrc", "ntpath", "nturl2path", 
+"numbers", "opcode", "operator", "optparse", "os", "pathlib", "pdb", "pickle", 
+"pickletools", "pkgutil", "platform", "plistlib", "poplib", "posixpath", 
+"pprint", "profile", "profiling", "pstats", "pty", "py_compile", "pyclbr", 
+"pydoc_data", "pydoc", "queue", "quopri", "random", "re", "reprlib", 
+"rlcompleter", "runpy", "sched", "secrets", "selectors", "shelve", "shlex", 
+"shutil", "signal", "site-packages", "site", "smtplib", "socket", "socketserver", 
+"sqlite3", "ssl", "stat", "statistics", "string", "stringprep", "struct", 
+"subprocess", "symtable", "sysconfig", "tabnanny", "tarfile", "tempfile", 
+"test", "textwrap", "this", "threading", "timeit", "tkinter", "token", 
+"tokenize", "tomllib", "trace", "traceback", "tracemalloc", "tty", "turtle", 
+"turtledemo", "types", "typing", "unittest", "urllib", "uuid", "venv", 
+"warnings", "wave", "weakref", "webbrowser", "wsgiref", "xml", "xmlrpc", 
+"zipapp", "zipfile", "zipimport", "zoneinfo",
+
+// Removed modules as listed in the documentation
+"aifc", "asynchat", "asyncore", "audioop", "cgi", "cgitb", "chunk", "crypt", 
+"distutils", "imghdr", "imp", "mailcap", "msilib", "nis", "nntplib", 
+"ossaudiodev", "pipes", "smtpd", "sndhdr", "spwd", "sunau", "telnetlib", 
+"uu", "xdrlib"
+]; 
+
 function onload() {
     // Populate based on URL parameter or localStorage
     const urlParams = new URLSearchParams(window.location.search);
@@ -24,9 +64,18 @@ function onload() {
     const libraryForm = document.getElementById("libraryform");
     libraryForm.onsubmit = function(event) {
         let libraryFormData = Object.fromEntries(new FormData(libraryForm));
-        window.location.href = "https://docs.python.org/" + 
-                libraryFormData["pythonversion"] + "/library/" + 
-                libraryFormData["libraryname"] + ".html";
+        let libraryName = libraryFormData["libraryname"];
+        window.localStorage.setItem("version", libraryFormData["pythonversion"]);
+
+        if (stdlibModules.includes(libraryName)) {
+            window.location.href = "https://docs.python.org/" + 
+                    libraryFormData["pythonversion"] + "/library/" + 
+                    libraryFormData["libraryname"] + ".html";
+        }
+        else {
+            window.location.href = "https://pypi.org/project/" + 
+                    libraryFormData["libraryname"];
+        }
         return false;
     };
 }
@@ -38,6 +87,7 @@ function onload() {
 <form action="javascript:void(0)" id="libraryform">
     <label for="libraryname">Module name: </label>
     <input type="text" name="libraryname" id="libraryname" /><br />
+    <label for="pythonversion">Python version: </label>
     <input type="text" name="pythonversion" id="pythonversion" value="3" /><br />
     <input type="submit" value="Submit" />
 </form>
